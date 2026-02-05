@@ -18,6 +18,7 @@ def aggregate_data():
             data = response.json()
             df = pd.DataFrame(data)
 
+            # Calculate metrics and return as JSON
             metrics = {
                 "total_market_cap": float(df["market_cap"].sum()),
                 "avg_price": float(df["current_price"].mean()),
@@ -33,6 +34,7 @@ def aggregate_data():
     except Exception as e:
         return {"error": str(e)}
 
+# Scrape data from a given URL and extract key information
 def scrape_data(url: str):
     try:
         headers = {
@@ -52,6 +54,7 @@ def scrape_data(url: str):
 
         links = soup.find_all('a', href=True)
         external_links = [link['href'] for link in links if link['href'].startswith('http')][:10]
+        # Return structured data about the scraped page
 
         return {
             "url": url,

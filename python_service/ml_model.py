@@ -2,6 +2,7 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 from datetime import datetime, timedelta
 
+# Predict the next day's price for a given cryptocurrency symbol using a simple linear regression model
 def predict_price(symbol: str):
     try:
         np.random.seed(hash(symbol) % (2**32))
@@ -22,7 +23,7 @@ def predict_price(symbol: str):
 
         recent_variance = np.var(y[-7:])
         confidence = max(0, min(100, 100 - (recent_variance / predicted_price * 10)))
-
+        # Return the prediction along with confidence and metadata
         return {
             "symbol": symbol,
             "predicted_price": predicted_price,

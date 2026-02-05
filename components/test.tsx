@@ -15,6 +15,8 @@ import {
 } from "@/lib/services/pythonService";
 import { useWallet } from "@/hooks/useWallet";
 
+// This component provides a user interface to test various Python API endpoints. It includes sections for price prediction, market data aggregation, web scraping, balance checking and risk analysis. Each section has input fields and buttons to trigger the respective API calls, and displays the results in a formatted manner. The component also handles loading states and basic error handling for user inputs.
+
 export default function TestPythonAPI() {
   const { account } = useWallet();
   const [predictionData, setPredictionData] = useState<PredictionResponse | null>(null);
